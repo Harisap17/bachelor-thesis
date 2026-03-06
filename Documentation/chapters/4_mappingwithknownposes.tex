@@ -1,0 +1,77 @@
+% Start on a new page.
+\clearpage
+
+% Create "Mapping with Known Poses" section.
+\section{Mapping}
+\label{sec:mapping}
+% Empty Content.
+Mapping in robotic applications is crucial for the robots to understand and navigate in the environment. Building representations of their surroundings, such as obstacle locations, free spaces and identifying different types of terrain, are essential for tasks like path planning, localization and obstacle avoidance. In our implementation we chose to run the mapping process once to create a very accurate map representation and load the map for the other applications, just like the robotic vacuum. An algorithm that complimented this mindset was Mapping with Known Poses.
+
+\subsection{Algorithm Overview}
+\label{subsec:mapping/algorithm-overview}
+Mapping with known poses, in robotics, is a process where a map of the environment is constructed based on the sensor data while assuming that the pose (position and orientation) of the robot, in the environment, is already known (ground truth). This algorithm differs from SLAM (Simultaneous Localization And Mapping) in which the robot, at the same time, tries to solve two problems. One create a map of the environment and two to estimate its own location in it. Since localization is not required, it means that a more accurate map representation is being provided, while requiring less computational power.
+
+\subsection{Algorithm Breakdown}
+\label{subsec:mapping/breakdown}
+% Write Content.
+The algorithm is divided in the following steps:
+\begin{enumerate}
+    \item \textbf{Gather Pose Data:} The robot's real position and orientation is being provided from the simulator via the "/gazebo/model\_states".
+    \item \textbf{Gather Sensor Data:} As the simulation runs, sensor data are being published to the "/scan" topic. These are 2D LiDAR measurements, which primarily capture the distance to obstacles relative to specific angles. Most of this data consists of obstacle distances measured along various angles within the LiDAR's field of view.
+    \item \textbf{Obstacle Distances to Map Coordinates:} Based on the robot's pose and the sensor data, we can calculate the coordinates of the obstacles in the environment.
+    \item \textbf{Update Map based on log-odds:} In this stage we update the values of each cell, occupied or free, based on log-odds, to eliminate possible measurement errors.
+\end{enumerate}
+
+\subsection{Simulation and Visualization}
+\label{subsec:mapping/simulation-visualization}
+% Write Content.
+\begin{figure}[H]
+    \begin{minipage}{0.47\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{Images/Mapping/Gazebo/1.png}
+        
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.47\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{Images/Mapping/RViz/1.png}
+        
+    \end{minipage}
+    \caption{Start of Mapping Process}
+    \label{fig:mappingstart}
+\end{figure}
+While simulating the algorithm, the black cells represent obstacles, and the white cells indicate navigable areas for the robot. As shown in Figure \ref{fig:mappingstart}, only a small portion of the environment is mapped at the initial stage of the algorithm.
+\begin{figure}[H]
+    \begin{minipage}{0.47\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{Images/Mapping/Gazebo/3.png}
+        
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.47\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{Images/Mapping/RViz/3.png}
+        
+    \end{minipage}
+    \caption{Continue Mapping the Environment}
+    \label{fig:mappingmiddle}
+\end{figure}
+Navigating furthermore on the environment we can see the continuous development of the map and how it is connected with the rest of the map (Figure \ref{fig:mappingmiddle}). When the map gets connected there are two possibilities. Continue mapping to ensure a more accurate map, but the chances of a change are very low, or stop. The final result is illustrated in Figure \ref{fig:mappingend}, providing a representation of the expected outcome.
+\begin{figure}[H]
+    \begin{minipage}{0.47\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{Images/Mapping/Gazebo/7.png}
+        
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.47\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{Images/Mapping/RViz/7.png}
+        
+    \end{minipage}
+    \caption{Final Map Result}
+    \label{fig:mappingend}
+\end{figure}
+Finally, we optimized the algorithm to reduce computational load by representing the map as a simple 1-dimensional array rather than a 2-dimensional Occupancy Grid. This adjustment reduces the time required for memory retrieval, with each map index calculated using the formula: 
+\[ y \times \text{cell\_size} + x \]
+where \text{cell\_size} is the size of each cell, and \((x, y)\) represents the coordinates of the obstacle along the x and y axes, respectively.

@@ -1,0 +1,200 @@
+% Start on a new page.
+\clearpage
+\section{Appendix}
+\label{app:A}
+
+Our implementations:
+
+\subsection{Mapping with Known Poses}
+\begin{verbatim}
+Initialize ROS node named "Mapping"
+Set ROS update rate to 1/dt Hz
+Create a ROS publisher for the "/map" topic
+Initialize map message with each map cell equal to unknown (50)
+
+WHILE ROS node is up and running {
+    // 1. Gather Pose Data
+    Gather robot's current pose in the environment
+    Turn robot's current pose into map indexes
+
+    // 2. Gather Sensor Data
+    Gather sensor's data
+
+    // 3. Obstacle Distances to Map Coordinates
+    FOR EACH measurement in sensor's data {
+        Calculate obstacles coordinates in x and y axis
+        Turn these coordinates into map indexes
+        Turn measurment into map cell length
+        Calculate the number of cells in the measurement
+
+        FOR EACH cell of the current measurement {
+            Calculate next map cell towards the angle of the measurement
+            IF current cell is the last cell {
+                set value equal to hit log-odd
+            } ELSE {
+                set value equal to miss log-odd
+            }
+
+            If obstacles's coordinates are not out of the map bounds {
+                Set index equal to y * cell_size + x
+                Update map cell based on chosen log-odd
+            }
+        }   
+    }
+
+    Set map message time stamp equal to time 
+    Publish map message 
+    Sleep for the remaining time interval
+}
+\end{verbatim}
+
+\subsection{Particle Filter}
+\begin{verbatim}
+Initialize ROS node named "Particle Filter"
+Set ROS update to 1/dt Hz
+Create a ROS publisher for the "/particle_filter" topic
+
+Get map message data from "/map" topic
+Randomly distribute particles and save them as an array
+Inititalize weight array
+
+WHILE ROS node is running {
+    IF robot has changed its pose {
+        // Motion Update
+        Update particles based on the robot's displacement
+        Gather sensor's data
+
+        // Weight Calculation
+        FOR EACH particle {
+            Turn its pose into map cells
+            Turn measurement into map cell length
+
+            FOR EACH sensor's measurement {
+                Find coordinates of the closest obstacle of 
+                particle at measurement's angle
+                IF coordinates are out of bounds {
+                    Set the weight of this particle to maximum range
+                } ELSE {
+                    Turn current length into float distance
+                }
+                Compare real measurement with particle's ray cast
+                Add this comparison to a total
+            }
+            Set the weight equal to 1 / (square root of total + 1)
+        }
+
+        // Low Variance Resampling
+        Create a new empty array of particles
+        Normalize weights 
+        Calculate the cumulative summary of the weights
+        Pick a random number r from (0, 1 / number of particles)
+
+        Set i to 0
+        FOR m from 0 to number of particles {
+            U := r + m / number of particles
+            WHILE U > cumulative summary [index] {
+                i := i + 1
+            }
+
+            Add particle number i to the new particle array 
+            with some random small displacement
+        }
+        Turn new particle's arra into the current one
+    }
+
+    Create a PoseArray message based on particles array
+    Publish this Pose Array
+    Sleep for the remaining time interval
+}
+\end{verbatim}
+
+\subsection{Task Planner}
+\begin{verbatim}
+Initialize ROS node named "Task Planner"
+Set ROS update to 1/dt Hz
+
+Start the Large Language Model
+
+WHILE ROS node is running {
+    Publish inflated map
+    Use microphone and turn speech into text
+    Add text to LLM and get response
+    Turn response into a command array
+    FOR EACH command in the command array {
+        IF command is "say" {
+            text-to-speech the rest part
+        } ELSE IF command is "pick up" {
+            Pick up the requested item if possible
+        } ELSE IF command is "put down" {
+            Put up the requested item if possible
+        } ELSE IF command is "go" and location is exists {
+            Use the navigation part
+        }
+    }
+
+    Sleep for the remaining time interval
+}
+\end{verbatim}
+
+\subsection{Navigation}
+\begin{verbatim}
+Initialize ROS node named "Navigation"
+Set ROS update to 1/dt Hz
+Create ROS publisher for the "cmd_vel" topic
+Create ROS publisher for the "path_plan" topic
+
+Get map message from "/map" topic
+
+// Map inflation
+Create a new map message
+FOR EACH cell in the column of the map {
+    FOR EACH cell in the row of the map {
+        IF current cell is an object {
+            Set all neighbour cells in 5 cell radious to 
+            obstacles in the new map
+        } ELSE {
+            Set cell to free cell
+        }
+    }
+
+}
+
+// A* Algorithm
+Initialize two empty lists, one called open and the other closed
+Add the starting node to the open list
+
+WHILE open list is not empty {
+    Find the node with the lowest total cost in the open list
+    IF current node is the goal node {
+        Return the path tracing from back current node (goal) 
+        towards the start
+    }
+    Remove current node from open list and add it to the closed list
+
+    FOR EACH neighbor of current node {
+        IF neighbor is in bounds, not an free, not starting pose 
+        and is not in closed list {
+            Calculate all of its costs and set as parent 
+            node the current node
+        } ELSE IF current is in the open list {
+            Update old cost and predecessor if the calculated 
+            cost is smaller than the saved
+        } ELSE {
+            Add neighbor to open list
+        }
+        
+    }
+}
+
+// Path following 
+Set current node to starting node
+WHILE current node is not goal node {
+    Calculate distance from robot's pose towards path node 
+    IF distance is more than the threshold {
+        Publish linear velocity equal to 0.2 and 
+    } ELSE {
+        Set next node as current
+    }
+}
+Stop the robot from moving
+\end{verbatim}

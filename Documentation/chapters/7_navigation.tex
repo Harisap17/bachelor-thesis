@@ -1,0 +1,90 @@
+% Start on a new page.
+\clearpage
+
+\section{Navigation}
+\label{sec:navigation}
+% Empty content
+
+\subsection{Path Planning}
+\label{subsec:navigation/path-planning}
+% Write Content
+In order for the robot, to execute the "Go to [location]" command, we need a path towards the specific location. This path is calculated via the A* algorithm, which is an algorithm that calculates the path with the lowest cost from one node to another node in a weighted graph. In our case we do not use a weighted graph but instead weigh each map cell accordingly. $f(n) = g(n) + h(n)$ is the total cost of each node (map cell) where $n$ represents the current node, $g(n)$ is the cost of the path towards the starting node and $h(n)$ is a heuristic function, in our implementation is the Euclidean distance from $n$ to goal, that estimates the cheapest cost of the path towards the goal node and finally each node keeps track of its predecessor node .
+\\\\
+Here is a step-by-step breakdown of the algorithm:
+\begin{enumerate}
+    \item \textbf{Initialize Lists:} A* keeps track of two lists, open and closed. The open list consists of nodes with calculated costs and the closed list consists of nodes that have been traversed.
+    \item \textbf{Calculate Neighbor Costs:} Calculate the cost of all neighbor nodes that are not in the closed list. 
+    \item \textbf{Update Neighbor Costs:} If the neighbor node is not in the open list, add it else, check if the current calculated path is shorter than the one on the list and update the cost and the predecessor.
+    \item \textbf{Node Evaluation:} Grab from the open list the node with the lowest total cost. If there are multiple, choose the one with the lowest heuristic cost.
+    \item \textbf{Goal Check:} If the current node is not the goal node then repeat the steps 2-4 until the node is reached
+    \item \textbf{Path Construction:} After the goal node has been reached, start from the goal node and use the predecessors until the starting node has been reached and finally reverse the path, so the first node is the starting node.
+\end{enumerate}
+A* algorithm is essentially an optimized version of Dijkstra's algorithm. On one hand, Dijkstra's algorithm calculates the cost of all nodes from the starting node and then constructs the path towards the specific goal. On the other hand, the heuristic function of A* progresses towards the goal node via the heuristic function $h(n)$ and calculates the cost towards the goal node only, which results in less computational load.
+
+\subsection{Obstacle Avoidance}
+\label{subsec:navigation/obstacle-avoidance}
+% Write Content
+To enhance the navigation process, the robot needs to identify the objects in the environment and avoid them. This identification happens in the mapping process. The A* algorithm has been fine tuned to add a significant penalty to the cost of obstacle nodes to eliminate the chances of it being selected for the path. Another challenge that we faced was that the constructed path was very close to obstacles in a way that the robot always collided. To overcome this difficulty, we fine tuned these obstacles to appear bigger in a way that the robot can move parallel to the wall avoiding collisions without rejecting tight spaces. This map inflation happens only in the navigation process and is not used anywhere else.
+\\ \\
+For example in the next Figure we can point out the differences between the map of the environment and the inflated map. On the left side, is the map that was created using the Mapping with Known Poses algorithm and on the right side is the inflated map that was described before. Obstacles in the inflated map appear fatter than the real map.
+\begin{figure}[H]
+    \begin{minipage}{0.47\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{Images/Navigation/RViz/map.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.47\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{Images/Navigation/RViz/inflated.png}
+    \end{minipage}
+    \caption{Map Comparison}
+    \label{fig:map-comparison}
+\end{figure}
+
+\subsection{Path Following}
+\label{subsec:navigation/path-following}
+Now that we have the path and we are sure that any obstacles will be avoided, we can start moving towards the goal location. The way the navigation works is by following each map cell of the constructed path until the goal node is reached. The only velocities that we are using are:
+\begin{itemize}
+    \item A positive linear in the x-axis, to move the robot only forward.
+    \item An angular in the z-axis to turn the robot in any direction.
+\end{itemize}
+The velocity values are set by  default to be 0.2 for the linear and 1.0 times the angle from the current pose of the robot and towards the current map cell that we are navigating to. While navigating, we added a feature in which the user can adjust these velocities or stop the navigation process and move to the next task. By pressing the key:
+\begin{itemize}
+    \item \textbf{q/z:} both velocities will increase/decrease by 0.10
+    \item \textbf{w/x:} increase/decrease only linear velocity by 0.10
+    \item \textbf{e/c:} increase/decrease only angular velocity by 0.10
+    \item \textbf{S/s:} will stop the navigation process and move on to the next task.
+\end{itemize}
+When the goal location is reached, the robot will move on to the next task, if there are any, or ask the user for another input.
+\begin{figure}[H]
+    \begin{minipage}{0.47\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{Images/Navigation/RViz/inflated_path.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.47\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{Images/Navigation/Gazebo/1.png}
+    \end{minipage}
+    \caption{Example of Path Planning}
+    \label{fig:navigation-start}
+\end{figure}
+Here, Figure \ref{fig:navigation-start}, we can see the path that has been generated based on the inflated map and the initial pose of the robot. Now that the path is ready, the only thing that is left for the robot to do is to follow it. 
+\begin{figure}[H]
+    \begin{minipage}{0.3\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{Images/Navigation/Gazebo/2.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.3\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{Images/Navigation/Gazebo/3.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.3\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{Images/Navigation/Gazebo/5.png}
+    \end{minipage}
+    \caption{Path Following}
+    \label{fig:navigation-following}
+\end{figure}

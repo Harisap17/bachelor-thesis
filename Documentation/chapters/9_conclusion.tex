@@ -1,0 +1,14 @@
+% Start on a new page.
+\clearpage
+
+% Create "Conclusion" section.
+\section{Conclusion}
+\label{sec:conclusion}
+% Write content
+The objective of this thesis was to develop a task-planning framework for quadruped robots using large language models, to enable robots understand and execute complex tasks that are provided in natural human language. This work integrated key robotic functionalities including Mapping with Known Poses, Particle Filter for localization, path planning through A* algorithm and Human-Robot Interaction.
+\\ \\
+A significant contribution to this project is the use of LLaMA 3 to analyze high-level instructions and break them down into simple steps. By implementing Human-Robot Interaction through natural language processing, this framework demonstrates an intuitive approach for industrial or household use, which could benefit more than the general public. This capability paired with robust localization and task planning mechanisms, allow the robot to navigate while avoiding obstacles in complex environments and execute tasks autonomously.
+\\ \\
+The simulator demonstrated the effectiveness of the developed autonomous system. While separately mapping and localizing, the robot achieved an accurate map representation and localization, allowing it to plan paths that avoid obstacles effectively. The A* algorithm provided efficient routes, that are followed closely by the robot.
+\\ \\
+This work, being successful in the simulation, has several limitations. Most notably, the declaration of stairs as obstacles. While LLaMA 3 successfully translated natural language into robotic commands, further fine-tuning of its training procedure could improve its accuracy. In addition to that, future work will focus on bringing the simulated system on a real quadruped robot to be tested in a real world scenario.

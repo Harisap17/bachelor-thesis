@@ -1,0 +1,26 @@
+% Start on a new page.
+\clearpage
+
+% Create "Navigation" section.
+\section{Human-Robot Interaction}
+\label{sec:human-robot-interaction}
+% Empty content.
+
+\subsection{General Idea}
+\label{subsec:human-robot-interaction/general-idea}
+The implementation of Human-Robot Interaction in our project is done using a Large Language Model (LLM) as a bridge between the human and the robot. To improve intuition and usability, we incorporated several key modules. First, a speech-to-text library is used to convert spoken natural language into text, which is then fed as input to the LLM. The LLM processes these complex phrases and translates them into simple, actionable tasks that the robot can fully understand, ultimately generating the necessary input commands for the robot.
+
+\subsection{Task-Specific Training for Robotic Commands}
+\label{subsec:human-robot-interaction/training}
+The training process of the LLM comes down to responding with only these tasks:
+\begin{enumerate}
+    \item Go to [location]
+    \item Pick up [something]
+    \item Put down [something]
+    \item Say [something]
+\end{enumerate}
+The "Go to [location]" command tells the robot to navigate to this specific location. The "Say [something]" is a simple command where the robot says the content of [something] using text-to-speech. Lastly, "Pick up [something]" and "Put down [something]" are used for the robot to transfer objects in the environment. 
+
+\subsection{Choosing the Right Model for Task Understanding}
+\label{subsec:human-robot-interaction/right-llm}
+The model that was chosen to become the bridge of this Human-Robot Interaction, is LLaMA 3. LLaMA 3 is a large language model developed by Meta AI and launched in April 2024. The version used in our approach  is the smallest one (8-billion parameters) to make this as lightweight as possible. LLaMA 3 was chosen between "Mistral" from Mistral AI, Google's "Gemini" and OpenAI's "Chat-GPT" because of its faster responses and its simplicity in understanding the training process.

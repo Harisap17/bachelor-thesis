@@ -1,0 +1,78 @@
+% Start on a new page.
+\clearpage
+
+\section{Particle Filter}
+\label{sec:particle-filter}
+% Empty Content
+
+\subsection{Algorithm Overview}
+\label{subsec:particle-filter/algorithm-overview}
+Particle filter for localization, also known as Monte Carlo Localization (MCL), is a probabilistic algorithm used for robot localization. Using a map of the environment, the algorithm estimates the robot's pose by representing it with a set of particles, each corresponding to a potential pose. Initially, the particles are distributed randomly across the map. As the robot moves and gathers sensory data, the particles are updated and gradually converge into a dense cluster that represents the most likely position and orientation of the robot.
+
+\subsection{Algorithm Breakdown}
+\label{subsec:particle-filter/algorithm-breakdown}
+% Write Content.
+The implementation of our Particle Filter approach is as follows:
+\begin{enumerate}
+    \item \textbf{Initialize particles:} Randomly distribute a set of particles in the environment (see Figure \ref{fig:particlesinitialize}).
+    \item \textbf{Motion Update:} Update each particle's location based on the movement of the robot. For instance, if the robot moves forward, all particles should move forward in their direction.
+    \item \textbf{Weight Calculation:} Calculate how close is each particle's environment with the sensor data. The higher the match, the higher the weight to indicate that how close it is to the true pose of the robot.
+    \item \textbf{Resampling:} Using Low Variance Resampling, higher weighted particles are more likely to be selected multiple times thus discarding lower weighted ones to focus more particles in the possible robot's position.
+    \item \textbf{Repeat:} Step 2-4 are repeated as the robot moves to zero in on its true location.
+\end{enumerate}
+In addition, we implemented the map as a one-dimensional array rather than a two-dimensional Occupancy Grid to further reduce the time required for memory access, similar to the optimization made during the mapping process.
+
+\subsection{Simulation and Visualization}
+\label{subsec:particle-filter/simulation-visualization}
+% Write Content.
+\begin{figure}[H]
+    \begin{minipage}{0.47\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{Images/Particles/Gazebo/1.png}
+        
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.47\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{Images/Particles/RViz/1.png}
+        
+    \end{minipage}
+    \caption{Initialize Particles on the Environment}
+    \label{fig:particlesinitialize}
+\end{figure}
+Upon launching the algorithm, the initialization process is illustrated in Figure \ref{fig:particlesinitialize}. This figure visually represents how the particles are initially distributed across the map.
+\begin{figure}[H]
+    \begin{minipage}{0.47\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{Images/Particles/Gazebo/3.png}
+        
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.47\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{Images/Particles/RViz/3.png}
+        
+    \end{minipage}
+    \caption{Keeping High-Weighted Particles}
+    \label{fig:particlesmiddle}
+\end{figure}
+As the algorithm progresses (Figure \ref{fig:particlesmiddle}), these particles begin to adjust their positions based on the robot's movement and sensor data, gradually converging to estimate the robot's true location (Figure \ref{fig:particlesend}).
+\begin{figure}[H]
+    \begin{minipage}{0.47\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{Images/Particles/Gazebo/6.png}
+        
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.47\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{Images/Particles/RViz/6.png}
+        
+    \end{minipage}
+    \caption{True Location}
+    \label{fig:particlesend}
+\end{figure}
+
+\subsection{Advantages and Trade-offs of the Particle Filter}
+\label{subsec:particle-filter/advantages-trade-offs}
+The Particle Filter distinguishes itself from other localization algorithms, such as the Extended Kalman Filter (EKF), due to its ability to operate effectively in non-linear and dynamic environments. It is particularly robust in handling challenges like the well-known "robot kidnapping" problem, where the robot's location is suddenly altered. While the Particle Filter is computationally more demanding compared to some alternatives, its resilience and adaptability in complex environments justify the computational trade-offs, yielding highly reliable localization results.

@@ -1,0 +1,44 @@
+% Start on a new page.
+\clearpage
+
+% Create "Simulation Overview" section.
+\section{Useful Tools}
+\label{sec:useful-tools}
+% Write content
+In this section, we will provide a brief explanation about the tools that were used throughout this thesis while also highlighting their importance for the implementation of \thesistitle.
+
+% Create a new subsection for the "ROS" topic.
+\subsection{Robotic Operating System}
+\label{subsec:useful-tools/ros}
+% Write content
+The Robotic Operating System (ROS) is an open source framework for robotic applications providing a publisher/subscriber message passing system where nodes communicate with each other via topics. Each node provides a specific function like navigation and sensor reading, which makes it easier to use and reconfigure the code for different robots. In the following figure we can see a graph about how different nodes communicate with each other.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{Images/General/ros_graph.png}
+    \caption{ROS Node Plot}
+    \label{fig:node-plot}
+\end{figure}
+This graph represents the architecture of a network of ROS nodes in a ROS-based robotic system, highlighting flow of information between various components. For instance, sensor nodes (encoder, lidar, camera) collect various types of data, publishing that data over ROS topics. Additionally, processing nodes, use these types of data to map the environment, localize the robot, detect objects and generate movement. At last, path planning nodes compute an optimized route towards a specific goal, while motor nodes execute these commands, enabling the robot to navigate autonomously.
+\\ \\
+The main client libraries are written in Python (rospy), C++ (roscpp) and Lisp (roslisp). Package-containing applications are eligible to use more than one of these libraries. ROS comes with pre-built solutions of robotic problems that were created by its large and active community and is commonly paired with Gazebo and RViz.
+
+% Create a new subsection for the "Gazebo" topic.
+\subsection{Gazebo}
+\label{subsec:Useful Tools/Gazebo}
+% Write content.
+Gazebo is an high accuracy, open-source environment simulator that simulates in real time friction, gravity, collisions and objects. It can simulate many different types of robots including underwater robots, wheeled, quadruped, flying robots and has support for multiple physics engines. There are tools for environment creation with different types of terrain, obstacles and textures, many debugging tools and also some already build maps like "Willow Garage". Sensors that are commonly used in robotics, like cameras, LIDAR and GPS, can be added to any robot model and accurately simulate its use. Finally, in Gazebo, ROS nodes and algorithms can be deployed because of its integration with ROS making it a great testing ground for many different scenarios and cases. For this project, map "Willow Garage" will be used to simulate a large and complex environment
+
+% Create a new subsection for the "RViz" topic.
+\subsection{ROS Visualization}
+\label{subsec:useful-tools/rviz}
+% Write content
+ROS Visualization (RViz) is a three-dimensional visualization tool that is included in ROS and is used to visualize various types of sensor data, algorithm progress and robots. By monitoring data, its main purpose it to provide a visual representation to debug robotic behavior. It gathers data from the ROS network by subscribing to ROS topics and display data. In a navigation algorithm, RViz visualizes the robot, the map of the environment, the generated path and visualize the progress of the robot.
+
+\subsection{Champ}
+\label{subsec:useful-tools/champ}
+% Write Content
+Champ is an open-source, ROS-based, modular platform for quadrupedal robot locomotion. It enables quadruped robots to perform in real-time stable walking on a number of different terrains and environments. Champ provides support for multiple gait types and efficient inverse kinematic algorithms to calculate joint position which are required for maintaining stability and following a planned trajectory which allows users to build robots from scratch without gait and inverse kinematic knowledge.
+
+\subsection{Tool Utilization and Integration}
+\label{subsec:useful-tools/utilization-integration}
+The mentioned tools were chosen for the following reasons. Since Champ provides many different working quadruped robots, its use was mainly to load and use a pre-configured quadruped robot. Gazebo is used to provide the simulation environment named "Willow Garage" which represents a large and complex office environment and to simulate the behavior of the robot in it. In order to visualize sensor data, keep track of algorithm progresses and error checking each iteration, we used RViz. Finally, ROS provided the base of our project because of its message passing system that ensured real-time communication between all of the components of the robot.

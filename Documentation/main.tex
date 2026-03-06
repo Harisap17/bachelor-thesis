@@ -1,0 +1,74 @@
+\documentclass[a4paper, oneside, 12pt]{article}
+\usepackage[utf8]{inputenc}
+
+% Include math library for equations
+\usepackage{amsmath}
+% % Include Bibliography
+% \usepackage[style=apa]{biblatex}
+% \addbibresource{bibliography.bib} % Load the .bib file containing your references
+
+% Include photos from dir:"images" and show figures.
+\usepackage{graphicx}
+\usepackage{float}
+\graphicspath{{images/}}
+
+% Fancy Headers
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+
+% % Clicking on \ref
+% \usepackage{hyperref}
+
+% Usefull variables
+\newcommand{\thesistitle}{Task Planning of Quadruped Robot via LLM}
+\title{\thesistitle}
+\newcommand{\thesisdate}{November 05, 2024}
+\newcommand{\thesisauthor}{Charalampos Apostolou}
+\newcommand{\studentID}{4342}
+\newcommand{\thesistype}{Bachelor Thesis}
+\newcommand{\supervisor}{Prof. Trahanias}
+
+% Commands for fancy page style.
+\fancyhead[L]{\thesisauthor}
+\fancyhead[R]{\leftmark}
+\fancyfoot[C]{\thepage}
+
+% Start of Thesis
+\begin{document}
+
+% Show important statements before project report
+\input{basic sections/title} % Done
+\input{basic sections/abstract}
+\input{basic sections/declaration}
+\input{basic sections/acknowledgements}
+
+% Create table of contents.
+\clearpage
+\pagenumbering{Roman}
+\tableofcontents
+\clearpage
+
+% Style Chapter pages.
+\pagenumbering{arabic}
+
+% Include Chapters.
+\input{chapters/1_introduction}
+\input{chapters/2_relatedwork}
+\input{chapters/3_tools}
+\input{chapters/4_mappingwithknownposes}
+\input{chapters/5_particlefilter}
+\input{chapters/6_humanrobotinteraction}
+\input{chapters/7_navigation}
+\input{chapters/8_limitationsandfuturework}
+\input{chapters/9_conclusion}
+
+% Include Bibliography
+\clearpage
+\bibliographystyle{unsrt}
+\bibliography{bibliography}
+
+% Include Apendix
+\appendix
+\input{apendix/apendix}
+
+\end{document}

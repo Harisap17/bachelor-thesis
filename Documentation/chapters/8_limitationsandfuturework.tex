@@ -1,0 +1,33 @@
+% Start on a new page.
+\clearpage
+
+% Create "Limitations and Future Work" section.
+\section{Limitations and Future Work}
+\label{sec:limitations-future}
+% Write content
+In this section, we are going to discuss about the limitations of this project and some potential upgrades that can be made. 
+
+% Create a new subsection for the "Limitations" topic.
+\subsection{Limitations}
+\label{subsec:limitations-future/limitations}
+% Write content.
+\begin{itemize}
+    \item \textbf{Human-Robot Collaboration:} This interaction between human the Large Language Model is not perfect every single time despite the training of the LLM. It can produce some misunderstandings and its responses are not the same for every iteration.
+    \item \textbf{Particle Filter:} Particle Filter can be computationally expensive, especially on for large number of particles or very complex environments.
+    \item \textbf{Obstacle Avoidance:} Our projects focuses on avoiding obstacles based on the mapping process making obstacles placed after this process to collide if they are placed on the path.
+    \item \textbf{Slow Navigation:} Navigating on the shortest path means that we minimize traveled distance, but the robot stays very close to the walls and there is no guarantee that this path is always the fastest in terms of time.
+    \item \textbf{2-Dimensional Mapping:} While quadruped robots have the ability to climb stairs, our mapping approach restricts that ability and sets them as an obstacle. 
+\end{itemize}
+
+% Create a new subsection for the "Future Work" topic.
+\subsection{Future Work}
+\label{subsec:limitations-future/future-work}
+% Write content
+We can explore these directions for reference, when considering about future work.
+\begin{itemize}
+    \item \textbf{Simulation to Real World Transfer:} Fine tune the algorithms to test them on a real quadruped robot in a real world environment.
+    \item \textbf{Expand Environment:} Incorporate machine learning in the localization process to reduce computational cost without having to sacrifice map complexity and size.
+    \item \textbf{Dynamic Path Planning:} Implementing dynamic path planning algorithms that adjust in response to real-time sensor data or reduce time travel in case of an emergency.
+    \item \textbf{Optimize Map Representation:} By leveraging a three-dimensional mapping system, our robot achieves enhanced navigational abilities in complex environments, including traversing challenging terrains, to dynamically adapt to various elevation and surface irregularities.
+    \item \textbf{LLaMA 3 Enhancements:} Furthermore enhance the training process of the Large Language Model to execute more tasks and eliminate possible misunderstandings.
+\end{itemize}
